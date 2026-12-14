@@ -1224,7 +1224,7 @@ fun CricketScreen(
                                                 val s = CricketEngine.SECTORS[th.first]
                                                 when (th.second) {
                                                     0 -> "0"
-                                                    2 -> if (s == 25) "D25" else "D$s"
+                                                    2 -> if (s == 25) "BULL" else "D$s"
                                                     3 -> "T$s"
                                                     else -> s.toString()
                                                 }
@@ -1501,7 +1501,7 @@ fun AroundScreen(
                 }
                 Row(Modifier.fillMaxWidth()) {
                     for (seg in 15..20) KeyButton(seg.toString(), onClick = { dart(seg, mult) }, modifier = Modifier.weight(1f))
-                    KeyButton("BULL", onClick = { dart(25, mult) }, modifier = Modifier.weight(1f), color = DartRed)
+                    KeyButton(if (mult == 2) "BULL" else "25", onClick = { dart(25, mult) }, modifier = Modifier.weight(1f), color = DartRed)
                 }
                 Row(Modifier.fillMaxWidth()) {
                     KeyButton("0", onClick = { dart(0, 0) }, modifier = Modifier.weight(1f), color = DartKeypadBg)

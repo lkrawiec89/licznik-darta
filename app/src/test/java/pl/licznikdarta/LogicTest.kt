@@ -302,10 +302,13 @@ class LogicTest {
         val e = CricketEngine(listOf(a), emptyMap())
         e.submitDart(0, 3) // sector 0 is 20, mult 3
         assertEquals("triple 20", e.spoken)
-        e.submitDart(6, 1) // sector 6 is Bull (25), mult 1
-        assertEquals("bull", e.spoken)
+        e.submitDart(6, 1) // sector 6 is 25, mult 1
+        assertEquals("25", e.spoken)
         e.submitDart(1, 2) // sector 1 is 19, mult 2
         assertEquals("double 19", e.spoken)
+        val e2 = CricketEngine(listOf(a), emptyMap())
+        e2.submitDart(6, 2) // 50 = bull
+        assertEquals("bull", e2.spoken)
     }
 
     @Test

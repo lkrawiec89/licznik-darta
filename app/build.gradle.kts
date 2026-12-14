@@ -12,8 +12,8 @@ android {
         applicationId = "pl.licznikdarta"
         minSdk = 24
         targetSdk = 35
-        versionCode = 37
-        versionName = "1.1.26"
+        versionCode = 38
+        versionName = "1.1.27"
     }
 
     signingConfigs {

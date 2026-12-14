@@ -701,15 +701,15 @@ class CricketEngine(
                 points[idx] = points[idx] + sectorVal * excessMarks
             }
         }
-        message = "${players[idx].name}: $label"
+        message = "${players[idx].name}: ${if (sectorVal == 25 && mult == 2) "BULL" else label}"
         dartsUsed++
         turnThrows.add(sectorIdx to mult)
 
         val spokenThrow = when {
             mult == 0 -> "zero"
             sectorVal == 25 -> when (mult) {
-                2 -> "double bull"
-                else -> "bull"
+                2 -> "bull"
+                else -> "25"
             }
             mult == 3 -> "triple $sectorVal"
             mult == 2 -> "double $sectorVal"
