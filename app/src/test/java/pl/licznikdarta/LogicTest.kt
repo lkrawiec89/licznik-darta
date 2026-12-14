@@ -31,6 +31,21 @@ class LogicTest {
     }
 
     @Test
+    fun x01_checkoutRecordsTurnSumAndDarts() {
+        val e = x01Engine(players = listOf(a), start = 81)
+        e.submitDart(DartThrow(57, 3, 19)) // 24 left
+        e.submitDart(DartThrow(24, 2, 12)) // D12 closes 81
+        assertEquals(1, e.legCheckouts.size)
+        assertEquals(81, e.legCheckouts[0].value)
+        assertEquals(listOf("T19", "D12"), e.legCheckouts[0].darts)
+        assertEquals(81, e.perf(0).maxCheckout)
+        val restored = X01Engine.fromJson(e.toJson(), listOf(a), emptyMap())
+        assertEquals(e.legCheckouts.toList(), restored.legCheckouts.toList())
+        e.undo()
+        assertTrue(e.legCheckouts.isEmpty())
+    }
+
+    @Test
     fun x01_bustOnThirdDartRevertsWholeTurn() {
         val e = x01Engine(start = 100)
         e.submitDart(DartThrow(60, 3, 20)) // 40 left

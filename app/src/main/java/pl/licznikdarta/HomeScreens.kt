@@ -102,15 +102,15 @@ fun StartScreen(
             .fillMaxSize()
             .background(DartDarkBg)
     ) {
-        // TOP BAR: "Dart Scoreboard" + Share icon
+        // TOP BAR: "Licznik Darta" + Share icon
         AppTopBar(
-            title = "Dart Scoreboard",
+            title = "Licznik Darta",
             onBack = null,
             actions = {
                 IconButton(onClick = {
                     val sendIntent = Intent().apply {
                         action = Intent.ACTION_SEND
-                        putExtra(Intent.EXTRA_TEXT, "Gram w darta z aplikacją Dart Scoreboard!")
+                        putExtra(Intent.EXTRA_TEXT, "Gram w darta z aplikacją Licznik Darta!")
                         type = "text/plain"
                     }
                     context.startActivity(Intent.createChooser(sendIntent, "Udostępnij"))

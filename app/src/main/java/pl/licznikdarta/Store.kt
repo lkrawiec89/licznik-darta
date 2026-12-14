@@ -118,6 +118,7 @@ object Store {
             pitch = o.optDouble("pitch", 1.0).toFloat(),
             fontScale = o.optDouble("fontScale", 1.0).toFloat(),
             keySound = try { KeySound.valueOf(o.optString("keySound", KeySound.MECHANICAL.name)) } catch (_: Exception) { KeySound.MECHANICAL },
+            vibration = o.optBoolean("vibration", true),
             autoCheckUpdates = o.optBoolean("autoCheckUpdates", true),
             updateUrl = o.optString("updateUrl", "")
         )
@@ -137,6 +138,7 @@ object Store {
             .put("pitch", s.pitch.toDouble())
             .put("fontScale", s.fontScale.toDouble())
             .put("keySound", s.keySound.name)
+            .put("vibration", s.vibration)
             .put("autoCheckUpdates", s.autoCheckUpdates)
             .put("updateUrl", s.updateUrl).toString())
     }

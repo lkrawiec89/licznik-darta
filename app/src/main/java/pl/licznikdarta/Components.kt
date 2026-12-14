@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.sp
 import kotlin.math.sqrt
 
@@ -333,6 +334,8 @@ fun KeyButton(
     enabled: Boolean = true,
     textDecoration: androidx.compose.ui.text.style.TextDecoration? = null
 ) {
+    val ctx = LocalContext.current
+    val vibrate = LocalVibration.current
     val baseBg = if (color != Color.Transparent) color else DartKeypadBg
     val finalBg = if (enabled) baseBg else DartKeypadBg.copy(alpha = 0.35f)
     val finalTextColor = if (enabled) textColor else DartSubtle.copy(alpha = 0.5f)
@@ -341,7 +344,10 @@ fun KeyButton(
         modifier = modifier
             .height(52.dp)
             .padding(1.dp)
-            .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier),
+            .then(if (enabled) Modifier.clickable(onClick = {
+                if (vibrate) Haptics.tap(ctx)
+                onClick()
+            }) else Modifier),
         shape = RoundedCornerShape(6.dp),
         color = finalBg,
         border = if (active) androidx.compose.foundation.BorderStroke(2.dp, Color.White) else null

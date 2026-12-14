@@ -304,8 +304,13 @@ fun X01Screen(
         val t = DartThrow(seg * mult, mult, seg)
         val wasFinished = engine.finished
         val hadWinner = engine.finishedOrder.isNotEmpty()
+        val checkoutsBefore = engine.legCheckouts.size
         engine.submitDart(t)
         val isWon = !wasFinished && engine.finishedOrder.isNotEmpty() && !hadWinner
+        if (state.settings.vibration) {
+            if (engine.lastThrowBust) Haptics.bust(state.ctx)
+            else if (engine.legCheckouts.size > checkoutsBefore) Haptics.checkout(state.ctx)
+        }
         if (soundEnabled) {
             if (engine.lastThrowBust) {
                 audio.playBrym(state.settings)

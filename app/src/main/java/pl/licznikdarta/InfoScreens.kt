@@ -851,6 +851,7 @@ fun SettingsScreen(
     var pitch by remember { mutableStateOf(state.settings.pitch) }
     var fontSize by remember { mutableStateOf(state.settings.fontScale) }
     var keySound by remember { mutableStateOf(state.settings.keySound) }
+    var vibration by remember { mutableStateOf(state.settings.vibration) }
     var autoCheckUpdates by remember { mutableStateOf(state.settings.autoCheckUpdates) }
     var updateUrl by remember { mutableStateOf(state.settings.updateUrl) }
     var showUpdateUrlConfig by remember { mutableStateOf(false) }
@@ -978,6 +979,29 @@ fun SettingsScreen(
                                 colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = DartGreen)
                             )
                         }
+                    }
+
+                    Spacer(Modifier.height(14.dp))
+                    HorizontalDivider(color = Color(0xFF333333))
+                    Spacer(Modifier.height(14.dp))
+
+                    // Wibracje
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("Wibracje", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                            Text("Stuknięcie przy wpisie, mocniejsza wibracja przy przedupieniu i zamknięciu lega", fontSize = 12.sp, color = DartSubtle)
+                        }
+                        Switch(
+                            checked = vibration,
+                            onCheckedChange = {
+                                vibration = it
+                                state.saveSettings(state.settings.copy(vibration = it))
+                            },
+                            colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = DartGreen)
+                        )
                     }
 
                     Spacer(Modifier.height(14.dp))
@@ -1513,7 +1537,7 @@ fun SettingsScreen(
             }
 
             Spacer(Modifier.height(24.dp))
-            Text("Dart Scoreboard v${BuildConfig.VERSION_NAME}", fontSize = 13.sp, color = DartSubtle)
+            Text("Licznik Darta v${BuildConfig.VERSION_NAME}", fontSize = 13.sp, color = DartSubtle)
             Text("Twój asystent i licznik punktów do gry w darta.", fontSize = 12.sp, color = DartSubtle)
         }
     }

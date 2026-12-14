@@ -51,6 +51,11 @@ data class DartThrow(val value: Int, val mult: Int, val segment: Int) {
     }
 }
 
+/** Zamknięcie lega w X01: z jakiej sumy i jakimi lotkami. */
+data class LegCheckout(val playerIdx: Int, val value: Int, val darts: List<String>) {
+    fun describe(): String = "$value (${darts.joinToString(" · ")})"
+}
+
 data class Turn(val playerIdx: Int, val darts: Int, val score: Int)
 
 data class Perf(
@@ -124,6 +129,7 @@ data class Settings(
     val pitch: Float = 1.0f,
     val fontScale: Float = 1.0f,
     val keySound: KeySound = KeySound.MECHANICAL,
+    val vibration: Boolean = true,
     val autoCheckUpdates: Boolean = true,
     val updateUrl: String = ""
 )

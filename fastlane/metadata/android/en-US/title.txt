@@ -1,1 +1,1 @@
-Dart Scoreboard
+Licznik Darta

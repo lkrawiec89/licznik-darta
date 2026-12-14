@@ -25,7 +25,8 @@ data class FinishData(
     val players: List<Player>,
     val finishedOrder: List<Int>,
     val perfs: List<Perf>,
-    val summary: String
+    val summary: String,
+    val checkouts: List<LegCheckout> = emptyList()
 )
 
 fun finishDataFor(engine: Any): FinishData = when (engine) {
@@ -37,9 +38,16 @@ fun finishDataFor(engine: Any): FinishData = when (engine) {
                 val pName = engine.players.getOrNull(idx)?.name ?: ""
                 val sWon = engine.setsWon.getOrElse(idx) { 0 }
                 val lWon = engine.legsWonTotal.getOrElse(idx) { 0 }
-                append("${place + 1}. $pName — sety $sWon, legi $lWon\n")
+                val outs = engine.legCheckouts.filter { it.playerIdx == idx }.map { it.value }
+                append("${place + 1}. $pName — sety $sWon, legi $lWon")
+                if (outs.isNotEmpty()) append(", zamknięcia: ${outs.joinToString(", ")}")
+                append("\n")
             }
-        })
+            engine.legCheckouts.lastOrNull()?.let { c ->
+                val pName = engine.players.getOrNull(c.playerIdx)?.name ?: ""
+                append("Zamknięcie meczu: $pName — ${c.describe()}\n")
+            }
+        }, engine.legCheckouts.toList())
     is CricketEngine -> FinishData(GameType.CRICKET, engine.players, engine.finishedOrder.toList(),
         engine.players.indices.map { engine.perf(it) },
         buildString {
@@ -109,6 +117,14 @@ fun FinishScreen(
                     }
                 }
             }
+            data.checkouts.lastOrNull { it.playerIdx == data.finishedOrder[0] }?.let { c ->
+                Text(
+                    "Zamknął z ${c.describe()}",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = DartGreen
+                )
+            }
         }
 
         Spacer(Modifier.height(12.dp))
@@ -148,15 +164,23 @@ fun FinishScreen(
                                 Column {
                                     Text(p.name, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
                                     when (data.type) {
-                                        GameType.X01 -> Text(
-                                            "śr %.1f · legi %d · najlepsza tura %d".format(
-                                                if (perf.throws > 0) perf.points.toDouble() / perf.throws * 3 else 0.0,
-                                                perf.legsWon,
-                                                perf.bestTurn
-                                            ),
-                                            fontSize = 12.sp,
-                                            color = DartSubtle
-                                        )
+                                        GameType.X01 -> {
+                                            Text(
+                                                "śr %.1f · legi %d · najlepsza tura %d".format(
+                                                    if (perf.throws > 0) perf.points.toDouble() / perf.throws * 3 else 0.0,
+                                                    perf.legsWon,
+                                                    perf.bestTurn
+                                                ),
+                                                fontSize = 12.sp,
+                                                color = DartSubtle
+                                            )
+                                            val outs = data.checkouts.filter { it.playerIdx == idx }
+                                            if (outs.isNotEmpty()) Text(
+                                                "zamknięcia: " + outs.joinToString(", ") { it.describe() },
+                                                fontSize = 12.sp,
+                                                color = DartGreen
+                                            )
+                                        }
                                         GameType.CRICKET -> Text(
                                             "MPR %.2f · legi %d".format(
                                                 if (perf.throws > 0) perf.marks.toDouble() / perf.throws * 3 else 0.0,

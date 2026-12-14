@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Density
 import org.json.JSONArray
 import org.json.JSONObject
@@ -279,13 +280,24 @@ fun App(ctx: Context) {
         }
     }
 
+    // Ekran nie gaśnie w trakcie gry.
+    val rootView = LocalView.current
+    val playing = currentScreen is Screen.PlayX01 || currentScreen is Screen.PlayCricket || currentScreen is Screen.PlayAround
+    DisposableEffect(playing) {
+        rootView.keepScreenOn = playing
+        onDispose { rootView.keepScreenOn = false }
+    }
+
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = DartDarkBg,
         contentColor = Color.White
     ) {
         val density = LocalDensity.current
-        CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * state.settings.fontScale)) {
+        CompositionLocalProvider(
+            LocalDensity provides Density(density.density, density.fontScale * state.settings.fontScale),
+            LocalVibration provides state.settings.vibration
+        ) {
             Column(
                 Modifier
                     .fillMaxSize()

@@ -1,4 +1,4 @@
-Dart Scoreboard is an open-source, privacy-friendly dart scorer designed for home games and tournaments.
+Licznik Darta (Dart Scoreboard) is an open-source, privacy-friendly dart scorer designed for home games and tournaments.
 
 Features:
 • Multiple game modes: X01 (301, 501, 701, Double Out, Master Out), Cricket, and Round the Clock

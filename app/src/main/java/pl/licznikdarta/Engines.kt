@@ -108,6 +108,8 @@ class X01Engine(
     val turnThrows = mutableStateListOf<DartThrow>()
     val playerLastTurnThrows = mutableStateListOf<List<DartThrow>>()
     val playerLastTurnBusted = mutableStateListOf<Boolean>()
+    /** Zamknięte legi: kto, z jakiej sumy i jakimi lotkami. */
+    val legCheckouts = mutableStateListOf<LegCheckout>()
 
     private val dartLog = mutableListOf<DartThrow>()
     private val dartMeta = mutableListOf<IntArray>() // [playerIdx, turnCounter, leg, set]
@@ -188,6 +190,11 @@ class X01Engine(
             sh.put(mo)
         }
         o.put("sectorHits", sh)
+        val lc = JSONArray()
+        legCheckouts.forEach { c ->
+            lc.put(JSONObject().put("p", c.playerIdx).put("v", c.value).put("d", JSONArray(c.darts)))
+        }
+        o.put("legCheckouts", lc)
         o.put("message", message)
         o.put("turnStartScore", turnStartScore).put("turnStartCheckedIn", turnStartCheckedIn)
         return o
@@ -216,6 +223,13 @@ class X01Engine(
             val mo = sh.getJSONObject(i); val m = mutableMapOf<String, Int>()
             mo.keys().forEach { k -> m[k] = mo.getInt(k) }
             sectorHits.add(m)
+        }
+        legCheckouts.clear()
+        val lc = o.optJSONArray("legCheckouts")
+        if (lc != null) for (i in 0 until lc.length()) {
+            val c = lc.getJSONObject(i)
+            val d = c.getJSONArray("d")
+            legCheckouts.add(LegCheckout(c.getInt("p"), c.getInt("v"), List(d.length()) { d.getString(it) }))
         }
         while (dartLog.size > o.getInt("dartLogSize")) dartLog.removeAt(dartLog.size - 1)
         while (dartMeta.size > o.getInt("dartLogSize")) dartMeta.removeAt(dartMeta.size - 1)
@@ -291,7 +305,8 @@ class X01Engine(
             return
         }
         if (outcome.won) {
-            maxCheckout[idx] = maxOf(maxCheckout[idx], t.value)
+            maxCheckout[idx] = maxOf(maxCheckout[idx], turnStartScore)
+            legCheckouts.add(LegCheckout(idx, turnStartScore, (turnThrows + t).map { it.label() }))
             minDartsLeg[idx] = minOf(minDartsLeg[idx], dartsInLeg[idx])
             spoken = turnSum.toString()
             recordTurn()
@@ -343,7 +358,7 @@ class X01Engine(
     private fun onLegWon(idx: Int) {
         legsWonInSet[idx] = legsWonInSet[idx] + 1
         legsWonTotal[idx] = legsWonTotal[idx] + 1
-        message = "${players[idx].name} wygrywa lega!"
+        message = "${players[idx].name} wygrywa lega! Zamknięcie: ${legCheckouts.lastOrNull()?.value ?: ""}"
         if (legWinCondition(legsWonInSet[idx], legsTarget, setLegMode)) {
             setsWon[idx] = setsWon[idx] + 1
             if (setWinCondition(setsWon[idx], setsTarget, setLegMode)) {
