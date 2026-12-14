@@ -1,0 +1,5 @@
+• Zamknięcie lega w X01: na ekranie końca gry i w historii widać, z jakiej sumy i jakimi lotkami gracz zakończył grę (np. 81: T19 · D12).
+• Poprawiony „Najwyższy checkout” – liczy całą sumę zamknięcia, a nie wartość ostatniej lotki.
+• Wibracje: stuknięcie przy wpisie, mocniejsza wibracja przy przedupieniu i zamknięciu lega (można wyłączyć w Ustawieniach).
+• Ekran nie gaśnie w trakcie gry.
+• Jednolita nazwa aplikacji: Licznik Darta.
