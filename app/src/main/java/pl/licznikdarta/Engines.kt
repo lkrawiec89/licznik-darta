@@ -811,6 +811,7 @@ class CricketEngine(
             dartsUsed = 0
             current = nextActive(current)
             turnCounter++
+            turnThrows.clear()
         }
         message = "Tura: ${players[current].name}"
     }

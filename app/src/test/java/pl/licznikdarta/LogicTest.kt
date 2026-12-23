@@ -313,6 +313,23 @@ class LogicTest {
     }
 
     @Test
+    fun cricket_finisherDartsNotCarriedToNextPlayer() {
+        val e = CricketEngine(listOf(a, b, c), emptyMap(), pointsOn = true, cutThroat = true)
+        fun zeros() = repeat(3) { e.submitDart(0, 0) }
+        e.submitDart(0, 3); e.submitDart(1, 3); e.submitDart(2, 3)
+        zeros(); zeros()
+        e.submitDart(3, 3); e.submitDart(4, 3); e.submitDart(5, 3)
+        zeros(); zeros()
+        e.submitDart(6, 2) // bull: 2 marks
+        e.submitDart(6, 1) // 25 closes everything, A wins
+        assertEquals(0, e.pendingFinishIdx)
+        e.continueAfterFinish()
+        assertEquals(1, e.current)
+        assertTrue(e.turnThrows.isEmpty())
+        assertEquals(listOf(6 to 2, 6 to 1), e.playerLastTurnThrows[0])
+    }
+
+    @Test
     fun cricket_spoken_isEachThrow() {
         val e = CricketEngine(listOf(a), emptyMap())
         e.submitDart(0, 3) // sector 0 is 20, mult 3
