@@ -1,0 +1,1 @@
+• Cricket: gdy gracz zakończy grę, a pozostali grają dalej, jego ostatnie rzuty nie pokazują się już u następnego gracza.
