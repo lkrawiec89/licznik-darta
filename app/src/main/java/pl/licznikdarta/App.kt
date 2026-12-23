@@ -24,6 +24,7 @@ sealed class Screen {
     data class StatAfter(val data: FinishData, val engine: Any) : Screen()
     object Checkout : Screen()
     object CustomAudio : Screen()
+    object CameraDarts : Screen()
 }
 
 fun extractProgress(engine: Any): List<PlayerProgress> = when (engine) {
@@ -282,7 +283,8 @@ fun App(ctx: Context) {
 
     // Ekran nie gaśnie w trakcie gry.
     val rootView = LocalView.current
-    val playing = currentScreen is Screen.PlayX01 || currentScreen is Screen.PlayCricket || currentScreen is Screen.PlayAround
+    val playing = currentScreen is Screen.PlayX01 || currentScreen is Screen.PlayCricket || currentScreen is Screen.PlayAround ||
+        currentScreen is Screen.CameraDarts
     DisposableEffect(playing) {
         rootView.keepScreenOn = playing
         onDispose { rootView.keepScreenOn = false }
@@ -338,7 +340,8 @@ fun App(ctx: Context) {
                                     tts = tts,
                                     audio = audio,
                                     onOpenCheckouts = { currentScreen = Screen.Checkout },
-                                    onOpenCustomAudio = { currentScreen = Screen.CustomAudio }
+                                    onOpenCustomAudio = { currentScreen = Screen.CustomAudio },
+                                    onOpenCamera = { currentScreen = Screen.CameraDarts }
                                 )
                             }
                         }
@@ -385,6 +388,10 @@ fun App(ctx: Context) {
                             onBack = { currentScreen = Screen.Main(MainTab.SETTINGS) }
                         )
                         is Screen.CustomAudio -> CustomAudioScreen(
+                            onBack = { currentScreen = Screen.Main(MainTab.SETTINGS) }
+                        )
+                        is Screen.CameraDarts -> CameraDartScreen(
+                            state = state,
                             onBack = { currentScreen = Screen.Main(MainTab.SETTINGS) }
                         )
                         is Screen.Finish -> FinishScreen(

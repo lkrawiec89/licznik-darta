@@ -800,7 +800,8 @@ fun SettingsScreen(
     tts: GameTts,
     audio: GameAudio? = null,
     onOpenCheckouts: () -> Unit,
-    onOpenCustomAudio: () -> Unit = {}
+    onOpenCustomAudio: () -> Unit = {},
+    onOpenCamera: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var showImportConfirmDialog by remember { mutableStateOf(false) }
@@ -1202,6 +1203,28 @@ fun SettingsScreen(
                                 color = Color.White,
                                 modifier = Modifier.weight(1f)
                             )
+                            Text("›", fontSize = 20.sp, color = DartGreen)
+                        }
+                    }
+
+                    Spacer(Modifier.height(10.dp))
+
+                    // Odczyt rzutów z aparatu (prototyp)
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(onClick = onOpenCamera),
+                        shape = RoundedCornerShape(8.dp),
+                        color = Color(0xFF2C2C2E)
+                    ) {
+                        Row(
+                            Modifier.padding(14.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Odczyt rzutów z aparatu (beta)", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                                Text("Test rozpoznawania lotek na tarczy", fontSize = 12.sp, color = DartSubtle)
+                            }
                             Text("›", fontSize = 20.sp, color = DartGreen)
                         }
                     }
