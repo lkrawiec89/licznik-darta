@@ -1,0 +1,1 @@
+• Nowość (beta): odczyt rzutów z aparatu – Ustawienia → „Odczyt rzutów z aparatu (beta)”. Ustaw telefon na stałe, skalibruj 4 dotknięciami (krawędź podwójnego pola na 20, 6, 3 i 11) i rzucaj – aplikacja pokazuje rozpoznane pola i sumę kolejki. Na razie tylko ekran testowy, bez wpisywania do gry.
